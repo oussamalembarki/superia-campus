@@ -59,7 +59,7 @@ a.carte:hover{border-color:var(--rouge);color:var(--encre)}
 .num{text-align:right}
 /* Recherche */
 .recherche{max-width:640px;margin-top:2rem}
-.fiche{background:#fff;border:1px solid var(--filet);border-left:8px solid var(--rouge);border-radius:12px;padding:1.5rem 1.75rem}
+.fiche{background:#fff;border:1px solid var(--filet);border-radius:12px;padding:1.5rem 1.75rem}
 .fiche dt{color:var(--gris);font-weight:600;font-size:.8rem}
 .fiche dd{margin-bottom:.9rem}
 .avis{background:#FDF0F1;color:#8A0F20;border-radius:8px;padding:.85rem 1rem}
