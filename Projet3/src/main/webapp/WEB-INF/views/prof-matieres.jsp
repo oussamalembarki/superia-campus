@@ -21,6 +21,22 @@
 </jsp:include>
 <main class="page">
     <h1>Mes matières</h1>
+
+    <div class="row g-3 mt-2">
+        <div class="col-md-6">
+            <div class="fiche">
+                <dl class="mb-0"><dt>Rémunération brute par mois</dt>
+                <dd class="fs-3 fw-bold mb-0"><%= String.format("%.2f", (Double) request.getAttribute("brut")) %> DH</dd></dl>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="fiche">
+                <dl class="mb-0"><dt>Rémunération nette (retenue de 20 %)</dt>
+                <dd class="fs-3 fw-bold mb-0"><%= String.format("%.2f", (Double) request.getAttribute("net")) %> DH</dd></dl>
+            </div>
+        </div>
+    </div>
+
     <div class="registre table-responsive">
         <table class="table">
             <thead><tr><th>Matière</th><th class="num">Coef.</th><th class="num">Actions</th></tr></thead>
