@@ -12,8 +12,8 @@ public class UtilisateurDAO {
     public Utilisateur connecter(String role, String email, String motDePasse) throws SQLException {
         String sql = switch (role) {
             case "ADMIN" -> "SELECT id, email AS nom FROM admin WHERE email = ? AND mot_de_passe = SHA2(?, 256)";
-            case "PROFESSEUR" -> "SELECT id, prenom AS nom FROM professeur WHERE email = ? AND mot_de_passe = SHA2(?, 256)";
-            case "ETUDIANT" -> "SELECT id, prenom AS nom FROM etudiant WHERE email = ? AND mot_de_passe = SHA2(?, 256)";
+            case "PROFESSEUR" -> "SELECT id, CONCAT(prenom, ' ', nom) AS nom FROM professeur WHERE email = ? AND mot_de_passe = SHA2(?, 256)";
+            case "ETUDIANT" -> "SELECT id, CONCAT(prenom, ' ', nom) AS nom FROM etudiant WHERE email = ? AND mot_de_passe = SHA2(?, 256)";
             default -> null;
         };
         if (sql == null) {
