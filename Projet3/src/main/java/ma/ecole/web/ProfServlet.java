@@ -15,6 +15,7 @@ import ma.ecole.dao.SaisieNoteDAO;
 import ma.ecole.model.MatiereInfo;
 import ma.ecole.model.NoteEtudiant;
 import ma.ecole.model.Utilisateur;
+import ma.ecole.service.ProfesseurService;
 
 @WebServlet({"/prof/matieres", "/prof/notes", "/prof/messages"})
 public class ProfServlet extends HttpServlet {
@@ -32,6 +33,10 @@ public class ProfServlet extends HttpServlet {
                 return;
             }
             if (request.getServletPath().equals("/prof/matieres")) {
+                Utilisateur user = (Utilisateur) request.getSession().getAttribute("user");
+                ProfesseurService service = new ProfesseurService();
+                request.setAttribute("brut", service.salaireBrut(user.getId()));
+                request.setAttribute("net", service.salaireNet(user.getId()));
                 request.setAttribute("matieres", new MatiereDAO().findAll());
                 request.getRequestDispatcher("/WEB-INF/views/prof-matieres.jsp").forward(request, response);
                 return;
