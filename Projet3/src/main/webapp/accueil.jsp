@@ -45,10 +45,15 @@
             </div>
         <% } %>
         <% if (user.getRole().equals("PROFESSEUR")) { %>
-            <div class="pan rouge large">
+            <div class="pan">
                 <div class="bloc"><i class="bi bi-journal-bookmark"></i></div>
                 <div><h2>Mes matières</h2><p>Consulter mes matières et saisir les notes.</p>
                     <a class="btn btn-mod btn-sm" href="prof/matieres">Ouvrir</a></div>
+            </div>
+            <div class="pan rouge">
+                <div class="bloc"><i class="bi bi-envelope"></i></div>
+                <div><h2>Mes messages</h2><p>Lire les messages des étudiants.</p>
+                    <a class="btn btn-mod btn-sm" href="prof/messages">Ouvrir</a></div>
             </div>
         <% } %>
         <% if (user.getRole().equals("ETUDIANT")) { %>
