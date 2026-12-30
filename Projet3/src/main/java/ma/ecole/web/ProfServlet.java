@@ -10,12 +10,13 @@ import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import ma.ecole.dao.MatiereDAO;
+import ma.ecole.dao.MessageDAO;
 import ma.ecole.dao.SaisieNoteDAO;
 import ma.ecole.model.MatiereInfo;
 import ma.ecole.model.NoteEtudiant;
 import ma.ecole.model.Utilisateur;
 
-@WebServlet({"/prof/matieres", "/prof/notes"})
+@WebServlet({"/prof/matieres", "/prof/notes", "/prof/messages"})
 public class ProfServlet extends HttpServlet {
 
     private static final long serialVersionUID = 1L;
@@ -24,6 +25,12 @@ public class ProfServlet extends HttpServlet {
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
         try {
+            if (request.getServletPath().equals("/prof/messages")) {
+                Utilisateur user = (Utilisateur) request.getSession().getAttribute("user");
+                request.setAttribute("messages", new MessageDAO().findByProfesseur(user.getId()));
+                request.getRequestDispatcher("/WEB-INF/views/prof-messages.jsp").forward(request, response);
+                return;
+            }
             if (request.getServletPath().equals("/prof/matieres")) {
                 request.setAttribute("matieres", new MatiereDAO().findAll());
                 request.getRequestDispatcher("/WEB-INF/views/prof-matieres.jsp").forward(request, response);
