@@ -49,3 +49,27 @@ a.carte:hover{border-color:var(--rouge);color:var(--encre)}
 .large{grid-column:1/-1}
 .btn-mod{--bs-btn-color:var(--encre);--bs-btn-border-color:#8C8C8A;--bs-btn-hover-bg:var(--fond);--bs-btn-hover-border-color:var(--encre)}
 @media(max-width:767px){.c-liste,.c-rech,.pan{grid-column:1/-1}}
+/* Tableaux */
+.registre{background:#fff;border:1px solid var(--filet);border-radius:12px;overflow:hidden;margin-top:2rem}
+.registre table{margin:0;font-variant-numeric:tabular-nums;font-size:.9rem}
+.registre th{color:var(--gris);font-weight:600;font-size:.8rem;background:#FCFCFC;padding:.75rem 1.1rem}
+.registre td{padding:.7rem 1.1rem;border-color:var(--filet);vertical-align:middle}
+.registre tbody tr:last-child td{border:0}
+.registre tbody tr:hover>*{--bs-table-bg-state:#FDF5F6}
+.num{text-align:right}
+/* Recherche */
+.recherche{max-width:640px;margin-top:2rem}
+.fiche{background:#fff;border:1px solid var(--filet);border-left:8px solid var(--rouge);border-radius:12px;padding:1.5rem 1.75rem}
+.fiche dt{color:var(--gris);font-weight:600;font-size:.8rem}
+.fiche dd{margin-bottom:.9rem}
+.avis{background:#FDF0F1;color:#8A0F20;border-radius:8px;padding:.85rem 1rem}
+/* Formulaire à gauche, tableau à droite */
+.duo{display:grid;grid-template-columns:4fr 8fr;gap:1rem;align-items:start;margin-top:2rem}
+.duo>*{min-width:0}
+.duo .registre{margin:0}
+.panneau{background:#fff;border:1px solid var(--filet);border-radius:12px;padding:1.5rem}
+.form-select{border-radius:8px;border-color:#8C8C8A;padding:.7rem .85rem}
+.form-select:focus{border-color:var(--rouge);box-shadow:0 0 0 3px #d91f3626}
+.btn-sm{padding:.35rem .65rem}
+.btn-suppr{--bs-btn-color:var(--rouge-f);--bs-btn-border-color:var(--rouge);--bs-btn-hover-color:var(--rouge-f);--bs-btn-hover-bg:#FDF0F1;--bs-btn-hover-border-color:var(--rouge-f)}
+@media(max-width:991px){.duo{grid-template-columns:1fr}}
