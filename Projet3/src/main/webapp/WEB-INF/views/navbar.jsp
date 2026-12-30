@@ -27,6 +27,7 @@
         <% } %>
         <% if (role.equals("PROFESSEUR")) { %>
           <li><a class="nav-link" href="<%= ctx %>/prof/matieres" <%= "mes-matieres".equals(actif) ? "aria-current='page'" : "" %>>Mes matières</a></li>
+          <li><a class="nav-link" href="<%= ctx %>/prof/messages" <%= "messages".equals(actif) ? "aria-current='page'" : "" %>>Mes messages</a></li>
         <% } %>
         <% if (role.equals("ETUDIANT")) { %>
           <li><a class="nav-link" href="<%= ctx %>/etudiant/notes" <%= "notes".equals(actif) ? "aria-current='page'" : "" %>>Mes notes</a></li>
